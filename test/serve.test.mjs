@@ -118,7 +118,7 @@ test("demo-blocks names a case that does not exist, lists the ones there are, an
     assert.equal(r.status, 2, r.stderr);
     const lines = r.stderr.trim().split("\n");
     assert.equal(lines.length, 1, r.stderr);
-    const cases = [...new Set(fs.readdirSync(path.join(root, "games/blocks/cases")).map((f) => f.replace(/\.json(\.gz)?$/, "")))].sort();
+    const cases = [...new Set(fs.readdirSync(path.join(root, "games/blocks/cases")).filter((f) => /\.json(\.gz)?$/.test(f)).map((f) => f.replace(/\.json(\.gz)?$/, "")))].sort();
     assert.ok(cases.includes("bot-quads-33ms"));
     assert.equal(lines[0], `demo-blocks: no case "bot-quads-33m" in games/blocks/cases (cases: ${cases.join(", ")})`);
     assert.equal(fs.existsSync(mark), false, "no browser was launched");
