@@ -42,6 +42,10 @@ fn main() {
     let mut pos = 0;
     let t = tape.clone();
     let rng = Box::new(move || {
+        if pos >= t.len() {
+            eprintln!("port asked for more random numbers than the original used");
+            std::process::exit(1);
+        }
         let v = t[pos];
         pos += 1;
         v
