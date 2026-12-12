@@ -43,6 +43,18 @@ for (const g of games) {
   });
 }
 
+test("every Bevy runner stops with a message when the tape runs out", () => {
+  const runners = fs
+    .readdirSync(path.join(root, "games"))
+    .map((g) => path.join(root, "games", g, "ports", "bevy", "runner", "src", "main.rs"))
+    .filter((f) => fs.existsSync(f));
+  assert.ok(runners.length >= 4, `found ${runners.length} Bevy runners`);
+  for (const f of runners) {
+    const src = fs.readFileSync(f, "utf8");
+    assert.match(src, /more random numbers than the original used/, path.relative(root, f));
+  }
+});
+
 test("a character split across two stdin chunks does not change what the runner prints", async () => {
   const c = JSON.parse(loadCases(dirOf("2048"))[0].raw);
   c.note = "é–日本";
