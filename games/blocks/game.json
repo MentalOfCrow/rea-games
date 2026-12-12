@@ -33,6 +33,8 @@
         "--quiet",
         "--manifest-path",
         "ports/bevy/Cargo.toml",
+        "--target-dir",
+        "ports/bevy/target",
         "-p",
         "blocks-runner"
       ],

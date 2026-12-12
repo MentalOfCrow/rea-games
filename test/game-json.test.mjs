@@ -66,3 +66,20 @@ test("every game.json is formatted like rea-games new with a trailing newline", 
     assert.equal(text, JSON.stringify(JSON.parse(text), null, 2) + "\n", rel);
   }
 });
+
+test("every cargo build writes its binary where the port's cmd runs it, even with CARGO_TARGET_DIR set", () => {
+  let checked = 0;
+  for (const g of listGames(root)) {
+    const { meta } = loadGame(root, g);
+    for (const [name, port] of Object.entries(meta.ports ?? {})) {
+      if (port.build?.[0] !== "cargo") continue;
+      const where = `games/${g}/game.json ports.${name}`;
+      const i = port.build.indexOf("--target-dir");
+      assert.ok(i > 0 && port.build[i + 1], `${where}: build has no --target-dir`);
+      const dir = port.build[i + 1].replace(/\/+$/, "");
+      assert.ok(port.cmd[0].startsWith(`${dir}/`), `${where}: cmd ${port.cmd[0]} is not under ${dir}`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 0, "no cargo build found");
+});

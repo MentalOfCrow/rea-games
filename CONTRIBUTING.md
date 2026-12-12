@@ -36,7 +36,7 @@ A port that needs a build step (`games/2048/game.json`, `bevy`):
 
 ```json
 "bevy": {
-  "build": ["cargo", "build", "--release", "--quiet", "--manifest-path", "ports/bevy/Cargo.toml", "-p", "game2048-runner"],
+  "build": ["cargo", "build", "--release", "--quiet", "--manifest-path", "ports/bevy/Cargo.toml", "--target-dir", "ports/bevy/target", "-p", "game2048-runner"],
   "cmd": ["ports/bevy/target/release/game2048-runner"]
 }
 ```
